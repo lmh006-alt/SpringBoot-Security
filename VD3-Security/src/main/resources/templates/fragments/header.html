@@ -1,0 +1,13 @@
+<header class="header" th:fragment="header" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <a th:href="@{/}" class="brand">IOTSTAR SHOP</a>
+    <nav>
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/products}">Products</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/users}">Users</a>
+    </nav>
+    <div class="account" sec:authorize="isAuthenticated()">
+        <span sec:authentication="name"></span>
+        <form th:action="@{/logout}" method="post"><button class="link-button">Đăng xuất</button></form>
+    </div>
+    <a sec:authorize="isAnonymous()" th:href="@{/login}">Đăng nhập</a>
+</header>

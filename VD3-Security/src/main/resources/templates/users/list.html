@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layouts/layout :: head('Users')}"></head>
+<body>
+<div th:replace="~{layouts/layout :: page(~{::main})}">
+<main class="container">
+<h1>Quản lý Users</h1>
+<p>Tổng số User <strong th:text="${userCount}"></strong></p>
+<div th:replace="~{fragments/messages :: messages}"></div>
+<div class="toolbar">
+    <form th:action="@{/users}" method="get">
+        <input name="keyword" th:value="${keyword}" aria-label="Từ khóa" placeholder="Username, email, họ tên…">
+        <input type="hidden" name="size" th:value="${users.size}">
+        <button class="button">Tìm kiếm</button>
+    </form>
+    <a class="button" th:href="@{/users/create}">+ Thêm User</a>
+</div>
+<table>
+    <thead><tr><th scope="col">ID</th><th scope="col">Username</th><th scope="col">Email</th><th scope="col">Họ tên</th><th scope="col">Role</th><th scope="col">Enabled</th><th scope="col">Products</th><th scope="col">Thao tác</th></tr></thead>
+    <tbody>
+    <tr th:each="row : ${users.content}">
+        <td th:text="${row.id}"></td>
+        <td th:text="${row.username}"></td>
+        <td th:text="${row.email}"></td>
+        <td th:text="${row.fullName}"></td>
+        <td th:text="${row.roleName}"></td>
+        <td th:text="${row.enabled ? 'ACTIVE' : 'INACTIVE'}"></td>
+        <td th:text="${row.productCount}"></td>
+        <td><div class="actions">
+            <a th:href="@{/users/{id}(id=${row.id})}">Xem</a>
+            <th:block >
+                <a th:href="@{/users/edit/{id}(id=${row.id})}">Sửa</a>
+                <form th:action="@{/users/delete/{id}(id=${row.id})}" method="post"
+                      onsubmit="return confirm('Xóa User này?')"><button class="danger-link">Xóa</button></form>
+            </th:block>
+        </div></td>
+    </tr>
+    <tr th:if="${users.empty}"><td colspan="8">Không tìm thấy dữ liệu.</td></tr>
+    </tbody>
+</table>
+<nav class="pagination" th:if="${users.totalPages > 1}" aria-label="Phân trang">
+    <a th:if="${users.hasPrevious()}" th:href="@{/users(page=${users.number - 1},size=${users.size},keyword=${keyword})}">Trước</a>
+    <span th:text="|${users.number + 1} / ${users.totalPages}|"></span>
+    <a th:if="${users.hasNext()}" th:href="@{/users(page=${users.number + 1},size=${users.size},keyword=${keyword})}">Tiếp</a>
+</nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layouts/layout :: head('Thông tin Product')}"></head>
+<body>
+<div th:replace="~{layouts/layout :: page(~{::main})}">
+<main class="container">
+<h1 th:text="${product.name}"></h1>
+<div class="form-card">
+<img th:if="${product.imageUrl}" th:src="${product.imageUrl}" th:alt="${product.name}" class="preview">
+<dl>
+    <dt>Mô tả</dt><dd th:text="${product.description}"></dd>
+    <dt>Giá</dt><dd th:text="${product.price}"></dd>
+    <dt>Người sở hữu</dt><dd th:text="${product.username}"></dd>
+</dl>
+<a class="button secondary" th:href="@{/products}">Quay lại</a>
+</div>
+</main>
+</div>
+</body>
+</html>

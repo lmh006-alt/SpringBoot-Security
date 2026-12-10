@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layouts/layout :: head('Đăng nhập')}"></head>
+<body>
+<main class="auth-page"><div class="auth-card">
+<h1>Đăng nhập</h1>
+<div th:replace="~{fragments/messages :: messages}"></div>
+<div th:if="${param.error}" class="alert error" role="alert">Username, email hoặc mật khẩu không đúng, hoặc tài khoản chưa được kích hoạt.</div>
+<div th:if="${param.logout}" class="alert success" role="status">Bạn đã đăng xuất.</div>
+<form th:action="@{/login}" method="post">
+    <label for="username">Username hoặc email</label>
+    <input id="username" name="username" autocomplete="username" required autofocus>
+    <label for="password">Mật khẩu</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="button full">Đăng nhập</button>
+</form>
+<p><a th:href="@{/register}">Tạo tài khoản</a></p>
+<p><a th:href="@{/forgot-password}">Quên mật khẩu?</a></p>
+</div></main>
+</body>
+</html>

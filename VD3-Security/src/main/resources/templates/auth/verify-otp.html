@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layouts/layout :: head('Xác nhận OTP')}"></head>
+<body>
+<main class="auth-page"><div class="auth-card">
+<h1>Xác nhận OTP</h1>
+<div th:replace="~{fragments/messages :: messages}"></div>
+<form id="verify-form" th:action="@{/verify-otp}" th:object="${verifyOtpDTO}" method="post">
+<div th:if="${#fields.hasGlobalErrors()}" class="alert error" role="alert">
+    <p th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+</div>
+<label for="email">Email</label>
+<input th:field="*{email}" type="email" required>
+<small class="error-text" th:errors="*{email}"></small>
+<label for="otp">OTP 6 số</label>
+<input id="otp" name="otp" type="text" maxlength="6" inputmode="numeric" autocomplete="one-time-code" required>
+<small class="error-text" th:errors="*{otp}"></small>
+<button class="button full" type="submit">Xác nhận</button>
+</form>
+<p><button class="button secondary full" type="submit" form="verify-form" th:attr="formaction=@{/resend-register-otp}" formnovalidate>Gửi lại OTP</button></p>
+<p><a th:href="@{/login}">Quay lại đăng nhập</a></p>
+</div></main>
+</body>
+</html>

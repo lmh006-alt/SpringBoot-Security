@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layouts/layout :: head('Dashboard')}"></head>
+<body>
+<div th:replace="~{layouts/layout :: page(~{::main})}">
+<main class="container">
+<h1>Dashboard</h1>
+<div th:replace="~{fragments/messages :: messages}"></div>
+<div class="cards">
+    <div class="card"><h3>Total Users</h3><strong th:text="${userCount}">0</strong></div>
+    <div class="card"><h3>Total Products</h3><strong th:text="${productCount}">0</strong></div>
+</div>
+<div class="quick-links">
+    <a class="button" th:href="@{/products}">Quản lý Products</a>
+    <a class="button" sec:authorize="hasRole('ADMIN')" th:href="@{/users}">Quản lý Users</a>
+</div>
+</main>
+</div>
+</body>
+</html>

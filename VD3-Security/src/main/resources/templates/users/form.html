@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layouts/layout :: head(${mode == 'create' ? 'Thêm User' : 'Sửa User'})}"></head>
+<body>
+<div th:replace="~{layouts/layout :: page(~{::main})}">
+<main class="container">
+<h1 th:text="${mode == 'create' ? 'Thêm User' : 'Sửa User'}"></h1>
+<form class="form-card" th:object="${userDTO}" method="post" 
+      th:action="${mode == 'create'} ? @{/users/create} : @{/users/edit/{id}(id=${editId})}">
+<div th:if="${#fields.hasGlobalErrors()}" class="alert error" role="alert">
+    <p th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+</div>
+<label for="username">Username</label>
+<input th:field="*{username}" type="text" required>
+<small class="error-text" th:errors="*{username}"></small>
+<label for="email">Email</label>
+<input th:field="*{email}" type="email" required>
+<small class="error-text" th:errors="*{email}"></small>
+<label for="fullName">Họ tên</label>
+<input th:field="*{fullName}" type="text" required>
+<small class="error-text" th:errors="*{fullName}"></small>
+<div th:if="${mode == 'create'}"><label for="initialPassword">Mật khẩu ban đầu</label>
+<input id="initialPassword" name="initialPassword" type="password" autocomplete="new-password" required>
+<small class="error-text" th:errors="*{initialPassword}"></small></div>
+<label for="roleName">Role</label>
+<select th:field="*{roleName}"><option value="USER">USER</option><option value="ADMIN">ADMIN</option></select>
+<p><label><input type="checkbox" th:field="*{enabled}"> Kích hoạt</label></p>
+<button class="button">Lưu</button>
+<a class="button secondary" th:href="@{/users}">Hủy</a>
+</form>
+</main>
+</div>
+</body>
+</html>

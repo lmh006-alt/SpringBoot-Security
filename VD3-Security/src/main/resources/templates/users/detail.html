@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layouts/layout :: head('Thông tin User')}"></head>
+<body>
+<div th:replace="~{layouts/layout :: page(~{::main})}">
+<main class="container">
+<h1 th:text="${user.fullName}"></h1>
+<div class="form-card">
+
+<dl>
+    <dt>Username</dt><dd th:text="${user.username}"></dd>
+    <dt>Email</dt><dd th:text="${user.email}"></dd>
+    <dt>Họ tên</dt><dd th:text="${user.fullName}"></dd>
+    <dt>Role</dt><dd th:text="${user.roleName}"></dd>
+    <dt>Kích hoạt</dt><dd th:text="${user.enabled}"></dd>
+    <dt>Products</dt><dd th:text="${user.productCount}"></dd>
+</dl>
+<a class="button secondary" th:href="@{/users}">Quay lại</a>
+</div>
+</main>
+</div>
+</body>
+</html>

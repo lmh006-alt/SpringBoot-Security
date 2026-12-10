@@ -1,0 +1,28 @@
+# Thong tin bao mat
+.env
+.env.*
+!.env.example
+
+# Maven build
+target/
+*.class
+
+# IDE
+.vscode/
+.idea/
+.settings/
+.classpath
+.project
+.factorypath
+*.iml
+
+# Logs
+*.log
+logs/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Tai lieu huong dan
+*.pdf
